@@ -7094,3 +7094,171 @@ body.about-modal-open::after{
     line-height: 1.4 !important;
   }
 }
+
+/* Hero (desktop): titolo più contenuto su due righe, testo e pulsanti metodo più
+   compatti, così il blocco di sinistra è più corto. Mobile (<=980px) invariato. */
+@media (min-width: 981px){
+  /* Colonna del testo un po' più larga per dare spazio al titolo. */
+  .hero-inner{
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 470px) !important;
+    column-gap: clamp(32px, 3.4vw, 44px) !important;
+  }
+
+  /* Il testo parte più in alto, allineato al cerchio della foto profilo. */
+  .hero-copy{
+    container-type: inline-size;
+    align-self: start;
+    margin-top: 30px;
+  }
+
+  .hero .eyebrow{
+    margin-bottom: 14px !important;
+  }
+
+  /* Il titolo si adatta alla larghezza della colonna e resta su due righe. */
+  .hero h1{
+    font-size: clamp(40px, 12.2cqi, 76px) !important;
+    line-height: 1 !important;
+    max-width: none !important;
+  }
+
+  .hero .lead{
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+    margin-top: 20px !important;
+    max-width: 520px !important;
+  }
+
+  .hero-meta-circles{
+    gap: 8px !important;
+    margin: 24px 0 !important;
+  }
+
+  .hero-meta-circles a{
+    min-height: 40px !important;
+    padding: 8px 15px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Pallini degli elenchi centrati sulla prima riga del testo (desktop e mobile). */
+.method-copy li::before,
+#metodi .method-copy li::before,
+#chisono .training-tags li::before,
+#chisono .training-tags-compact li::before,
+#chisono .about-overlay-text .training-tags-compact li::before{
+  top: .5lh !important;
+  transform: translateY(-50%) !important;
+}
+
+@media (max-width: 720px){
+  /* Su mobile le voci della formazione sono "pillole" con 9px di padding sopra. */
+  #chisono .about-overlay-text .training-tags-compact li::before{
+    top: calc(9px + .5lh) !important;
+  }
+}
+
+/* Metodi su tablet e telefono: foto intere in verticale (formato 2:3), senza tagli
+   in altezza e tutte della stessa misura. */
+@media (max-width: 980px){
+  #metodi .method-panel{
+    grid-template-rows: auto auto !important;
+  }
+
+  #metodi .method-visual{
+    width: 100% !important;
+    max-width: 440px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-inline: auto !important;
+    aspect-ratio: 2 / 3;
+  }
+
+  #metodi .method-visual img{
+    height: 100% !important;
+    min-height: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+}
+
+/* Tablet (721-980px): pannelli sovrapposti nella stessa cella, il box prende
+   l'altezza del contenuto più alto invece di un'altezza fissa. */
+@media (min-width: 721px) and (max-width: 980px){
+  #metodi .methods-panels{
+    display: grid !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  #metodi .method-panel{
+    position: relative !important;
+    inset: auto !important;
+    grid-area: 1 / 1 !important;
+    display: grid !important;
+    height: auto !important;
+  }
+}
+
+/* ============ Rifinitura telefono e tablet ============ */
+
+@media (max-width: 980px){
+  /* Ascolto / Precisione / Continuità: ogni foto nel suo formato, senza tagli. */
+  .feature-card img{
+    height: auto !important;
+    aspect-ratio: auto !important;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 980px){
+  /* Su tablet la card è larga quanto lo schermo: limite di altezza per le foto verticali. */
+  .feature-card img{
+    max-height: 560px !important;
+  }
+}
+
+@media (max-width: 720px){
+  /* Hero: foto in verticale (4:5) invece che orizzontale, inquadratura sul soggetto. */
+  .hero-visual{
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero-visual .studio-card img{
+    object-position: 50% 62% !important;
+  }
+
+  /* Pulsanti dei metodi: vanno a capo invece di scorrere tagliati, testo leggibile. */
+  .hero-meta-circles{
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    margin: 4px 0 16px !important;
+    height: auto !important;
+  }
+
+  .hero-meta-circles a{
+    min-height: 30px !important;
+    padding: 6px 11px !important;
+    font-size: 9.5px !important;
+    letter-spacing: .06em !important;
+  }
+
+  /* Chi sono: foto in formato 3:4, la stessa della galleria. */
+  #chisono .about-media-sticky{
+    height: auto !important;
+    aspect-ratio: 3 / 4;
+  }
+
+  #chisono .about-media-sticky img{
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  /* Galleria: lo sfondo decorativo arriva fino in fondo e non si interrompe a metà dell'ultima foto. */
+  .studio-movement::before{
+    height: auto !important;
+    bottom: 12px;
+  }
+}
