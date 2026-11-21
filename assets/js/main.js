@@ -297,3 +297,85 @@ if (aboutTopicButtons.length && aboutFocusPanel && aboutTopicContents) {
     }
   });
 })();
+
+/* Video "Entra nello studio": anteprima muta che parte solo quando la sezione
+   è visibile, video completo con audio in una finestra dedicata. */
+(() => {
+  const section = document.querySelector('[data-film]');
+  const dialog = document.getElementById('film-dialog');
+  if (!section || !dialog) return;
+
+  const teaser = section.querySelector('.film-teaser');
+  const progress = section.querySelector('.film-progress span');
+  const fullVideo = dialog.querySelector('video');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const ambient = Boolean(teaser) && !reduceMotion && !saveData;
+  let inView = false;
+  let teaserLoaded = false;
+
+  const playTeaser = () => {
+    if (!ambient || !inView || dialog.open) return;
+    if (!teaserLoaded) {
+      teaser.src = teaser.dataset.src;
+      teaserLoaded = true;
+    }
+    const attempt = teaser.play();
+    if (attempt && attempt.catch) attempt.catch(() => {});
+  };
+
+  if (ambient && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        inView = entry.isIntersecting;
+        if (inView) playTeaser();
+        else teaser.pause();
+      });
+    }, { rootMargin: '160px 0px', threshold: 0.01 }).observe(section);
+
+    teaser.addEventListener('playing', () => section.classList.add('is-playing'));
+    teaser.addEventListener('timeupdate', () => {
+      if (progress && teaser.duration) {
+        progress.style.transform = `scaleX(${teaser.currentTime / teaser.duration})`;
+      }
+    });
+  }
+
+  const openFilm = (event) => {
+    if (event) event.preventDefault();
+    if (!fullVideo.getAttribute('src')) {
+      const small = window.matchMedia('(max-width: 720px)').matches || saveData;
+      fullVideo.src = small ? fullVideo.dataset.srcSm : fullVideo.dataset.src;
+    }
+    if (teaser) teaser.pause();
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    document.documentElement.classList.add('film-open');
+    const attempt = fullVideo.play();
+    if (attempt && attempt.catch) attempt.catch(() => {});
+  };
+
+  const closeFilm = () => {
+    if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+    else dialog.removeAttribute('open');
+  };
+
+  section.querySelectorAll('[data-film-open]').forEach((trigger) => {
+    trigger.addEventListener('click', openFilm);
+  });
+
+  dialog.querySelectorAll('[data-film-close]').forEach((button) => {
+    button.addEventListener('click', closeFilm);
+  });
+
+  // Clic sullo sfondo scuro: chiude.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) closeFilm();
+  });
+
+  dialog.addEventListener('close', () => {
+    fullVideo.pause();
+    document.documentElement.classList.remove('film-open');
+    playTeaser();
+  });
+})();

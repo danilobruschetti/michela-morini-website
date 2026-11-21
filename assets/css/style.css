@@ -7262,3 +7262,924 @@ body.about-modal-open::after{
     bottom: 12px;
   }
 }
+
+/* =====================================================================
+   Video "Entra nello studio": finestra cinematografica sotto l'hero.
+   Anteprima muta in slow motion che parte solo quando è visibile;
+   il video completo con audio si apre in una finestra dedicata.
+   ===================================================================== */
+
+.film{
+  position: relative;
+  padding: clamp(4px, 1.6vw, 18px) 0 clamp(56px, 7vw, 92px);
+}
+
+.film-frame{
+  position: relative;
+  width: var(--container);
+  margin: 0 auto;
+  aspect-ratio: 21 / 9;
+  border-radius: clamp(28px, 3.6vw, 44px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--taupe) url("../img/film-poster.webp") center / cover no-repeat;
+  box-shadow: var(--shadow);
+}
+
+/* Filo chiaro interno, come le cornici delle altre foto. */
+.film-frame::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  border: 1px solid rgba(251,247,241,.24);
+  pointer-events: none;
+}
+
+.film-teaser{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.92) contrast(1.02) sepia(.06);
+  transform: scale(1.03);
+  transition: transform 1.8s cubic-bezier(.2,.7,.2,1);
+}
+
+.film-frame:hover .film-teaser{
+  transform: scale(1.065);
+}
+
+.film-veil{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(36,29,21,.66) 0%, rgba(36,29,21,.40) 34%, rgba(36,29,21,.06) 66%, rgba(36,29,21,0) 100%),
+    linear-gradient(0deg, rgba(36,29,21,.34) 0%, rgba(36,29,21,0) 46%);
+  pointer-events: none;
+}
+
+.film-copy{
+  position: absolute;
+  z-index: 3;
+  left: clamp(28px, 5vw, 64px);
+  bottom: clamp(36px, 5.2vw, 64px);
+  max-width: 430px;
+  color: var(--paper);
+}
+
+.film-kicker{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(251,247,241,.82);
+}
+
+.film-kicker::before{
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: .7;
+}
+
+.film-copy h2{
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(42px, 5.2vw, 70px);
+  font-weight: 500;
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: var(--paper);
+}
+
+.film-lead{
+  max-width: 340px;
+  margin: 14px 0 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: rgba(251,247,241,.86);
+}
+
+.film-cta{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  min-height: 50px;
+  padding: 6px 22px 6px 6px;
+  border: 1px solid rgba(251,247,241,.42);
+  border-radius: 999px;
+  background: rgba(251,247,241,.14);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--paper);
+  font: 800 12px/1 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: background .3s ease, border-color .3s ease;
+}
+
+.film-cta:hover,
+.film-cta:focus-visible{
+  background: rgba(251,247,241,.24);
+  border-color: rgba(251,247,241,.7);
+}
+
+.film-cta:focus-visible,
+.film-close:focus-visible{
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.film-cta-icon{
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1);
+}
+
+.film-cta:hover .film-cta-icon{
+  transform: scale(1.08);
+}
+
+.film-cta-time{
+  padding-left: 12px;
+  border-left: 1px solid rgba(251,247,241,.35);
+  font-weight: 600;
+  letter-spacing: .08em;
+  opacity: .78;
+}
+
+/* Sigillo rotante con testo circolare, nello stile dei cerchi dell'hero. */
+.film-badge{
+  position: absolute;
+  z-index: 3;
+  right: clamp(26px, 4.4vw, 60px);
+  top: 50%;
+  width: clamp(124px, 13vw, 168px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.film-badge-ring{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: film-spin 26s linear infinite;
+}
+
+.film-badge-ring text{
+  fill: currentColor;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.film-badge-core{
+  position: absolute;
+  inset: 29%;
+  display: grid;
+  place-items: center;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: rgba(251,247,241,.94);
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgba(36,29,21,.28);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+
+.film-badge-core::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(251,247,241,.75);
+  animation: film-pulse 3s ease-out infinite;
+}
+
+.film-badge:hover .film-badge-core{
+  transform: scale(1.08);
+}
+
+.film-badge:hover .film-badge-ring{
+  animation-duration: 12s;
+}
+
+/* Linea sottile che segue lo scorrere dell'anteprima. */
+.film-progress{
+  position: absolute;
+  z-index: 3;
+  left: clamp(28px, 5vw, 64px);
+  right: clamp(28px, 5vw, 64px);
+  bottom: clamp(16px, 2vw, 22px);
+  height: 1px;
+  background: rgba(251,247,241,.2);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.film-progress span{
+  display: block;
+  height: 100%;
+  background: rgba(251,247,241,.78);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.film.is-playing .film-progress{
+  opacity: 1;
+}
+
+@keyframes film-spin{
+  to{ transform: rotate(360deg); }
+}
+
+@keyframes film-pulse{
+  0%{ transform: scale(1); opacity: .8; }
+  100%{ transform: scale(1.55); opacity: 0; }
+}
+
+/* Finestra del video completo. */
+.film-dialog{
+  width: min(1180px, calc(100vw - 32px), calc((100dvh - 140px) * 16 / 9));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--paper);
+}
+
+.film-dialog::backdrop{
+  background: rgba(36,29,21,.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.film-dialog[open]{
+  animation: film-in .55s cubic-bezier(.2,.7,.2,1);
+}
+
+.film-dialog[open]::backdrop{
+  animation: film-fade .45s ease;
+}
+
+.film-dialog-bar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.film-dialog-title{
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+}
+
+.film-dialog-title em{
+  font-family: var(--serif);
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.film-dialog-title span{
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(251,247,241,.7);
+}
+
+.film-close{
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+
+.film-close:hover{
+  transform: rotate(90deg);
+}
+
+.film-player{
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(16px, 2.2vw, 28px);
+  background: #000;
+  box-shadow: 0 40px 120px rgba(0,0,0,.45);
+}
+
+.film-player video{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+html.film-open{
+  overflow: hidden;
+}
+
+@keyframes film-in{
+  from{ opacity: 0; transform: translateY(18px) scale(.97); }
+  to{ opacity: 1; transform: none; }
+}
+
+@keyframes film-fade{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+
+/* Tablet: formato un po' più alto. */
+@media (max-width: 980px){
+  .film-frame{
+    aspect-ratio: 16 / 10;
+  }
+
+  .film-veil{
+    background:
+      linear-gradient(90deg, rgba(36,29,21,.66) 0%, rgba(36,29,21,.36) 46%, rgba(36,29,21,.04) 78%),
+      linear-gradient(0deg, rgba(36,29,21,.4) 0%, rgba(36,29,21,0) 50%);
+  }
+}
+
+/* Telefono: finestra verticale, testo in basso, sigillo in alto a destra. */
+@media (max-width: 720px){
+  .film{
+    padding: 0 0 48px;
+  }
+
+  .film-frame{
+    aspect-ratio: 4 / 5;
+    border-radius: 28px;
+  }
+
+  .film-veil{
+    background: linear-gradient(0deg, rgba(36,29,21,.8) 0%, rgba(36,29,21,.5) 38%, rgba(36,29,21,.08) 66%, rgba(36,29,21,0) 100%);
+  }
+
+  .film-copy{
+    left: 22px;
+    right: 22px;
+    bottom: 30px;
+    max-width: none;
+  }
+
+  .film-kicker{
+    margin-bottom: 10px;
+    font-size: 10px;
+  }
+
+  .film-copy h2{
+    font-size: 40px;
+  }
+
+  .film-lead{
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .film-cta{
+    margin-top: 18px;
+    min-height: 46px;
+    font-size: 11px;
+  }
+
+  .film-cta-icon{
+    width: 34px;
+    height: 34px;
+  }
+
+  .film-badge{
+    top: 18px;
+    right: 18px;
+    width: 104px;
+    transform: none;
+  }
+
+  .film-badge-ring text{
+    font-size: 13.5px;
+  }
+
+  .film-progress{
+    left: 22px;
+    right: 22px;
+    bottom: 14px;
+  }
+
+  .film-dialog{
+    width: calc(100vw - 20px);
+  }
+
+  .film-dialog-title em{
+    font-size: 22px;
+  }
+
+  .film-dialog-title span{
+    display: none;
+  }
+}
+
+/* Chi preferisce meno movimento: niente rotazioni né pulsazioni. */
+@media (prefers-reduced-motion: reduce){
+  .film-badge-ring,
+  .film-badge-core::after{
+    animation: none !important;
+  }
+
+  .film-teaser{
+    transition: none;
+  }
+
+  .film-dialog[open],
+  .film-dialog[open]::backdrop{
+    animation: none;
+  }
+}
+
+/* Il sigillo resta leggibile anche sulle inquadrature molto chiare. */
+.film-badge::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(36,29,21,.26);
+  border: 1px solid rgba(251,247,241,.22);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Inquadratura leggermente spostata in alto per non tagliare i volti. */
+.film-teaser{
+  object-position: 50% 32%;
+}
+
+/* =====================================================================
+   Video: rimane solo la frase, in serif, sopra il pulsante.
+   ===================================================================== */
+.film-copy .film-lead{
+  max-width: 540px;
+  text-wrap: balance;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.015em;
+  color: var(--paper);
+}
+
+.film-copy .film-cta{
+  margin-top: 20px;
+}
+
+@media (max-width: 720px){
+  .film-copy .film-lead{
+    font-size: 28px;
+  }
+
+  .film-copy .film-cta{
+    margin-top: 16px;
+  }
+}
+
+/* =====================================================================
+   Ritmo verticale (computer): spazi tra le sezioni più uniformi,
+   circa 110-130px tra un blocco e l'altro.
+   ===================================================================== */
+@media (min-width: 981px){
+  .hero{
+    min-height: 0 !important;
+    padding-top: 36px !important;
+    padding-bottom: 44px !important;
+  }
+
+  .film{
+    padding-bottom: 36px !important;
+  }
+
+  .statement,
+  .statement-refined{
+    margin-top: 0 !important;
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+
+  .feature-band{
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+
+  #metodi{
+    padding-top: 50px !important;
+  }
+
+  #chisono.about-compact{
+    padding-bottom: 84px !important;
+  }
+
+  #recensioni{
+    padding-bottom: 40px !important;
+  }
+
+  /* "Il corpo cambia quando impariamo ad ascoltarlo" su una sola riga. */
+  .gallery-head{
+    max-width: min(1000px, calc(100% - 80px)) !important;
+  }
+
+  .gallery-head h2{
+    max-width: none !important;
+    font-size: clamp(40px, 4.2vw, 56px) !important;
+  }
+}
+
+/* Ritmo verticale (computer): ritocchi dopo la misura reale degli spazi. */
+@media (min-width: 981px){
+  .film{
+    padding-bottom: 44px !important;
+  }
+
+  #percorsi.cards-section{
+    padding-top: 100px !important;
+    padding-bottom: 88px !important;
+  }
+
+  .gallery-section.studio-movement{
+    padding-top: 32px !important;
+    padding-bottom: 54px !important;
+  }
+
+  #contatti.contact-clean{
+    padding-top: 70px !important;
+    padding-bottom: 56px !important;
+  }
+
+  #chisono.about-compact{
+    padding-top: 24px !important;
+  }
+
+  .site-footer{
+    padding-top: 44px !important;
+  }
+}
+
+/* Ritmo verticale (telefono): circa 76px tra una sezione e l'altra. */
+@media (max-width: 720px){
+  .film{
+    padding-bottom: 30px !important;
+  }
+
+  .statement,
+  .statement-refined{
+    margin-top: 0 !important;
+    padding-bottom: 40px !important;
+  }
+
+  .feature-band{
+    padding-top: 36px !important;
+    padding-bottom: 40px !important;
+  }
+
+  #metodi{
+    padding-top: 36px !important;
+  }
+
+  #percorsi.cards-section{
+    padding-top: 66px !important;
+  }
+
+  #chisono.about-compact{
+    padding-top: 24px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .gallery-section.studio-movement{
+    padding-top: 38px !important;
+  }
+
+  #recensioni{
+    padding-bottom: 44px !important;
+  }
+
+  #contatti.contact-clean{
+    padding-bottom: 30px !important;
+  }
+}
+
+/* Ritmo verticale (tablet): circa 92px tra una sezione e l'altra. */
+@media (min-width: 721px) and (max-width: 980px){
+  .film{
+    padding-bottom: 45px !important;
+  }
+
+  .statement,
+  .statement-refined{
+    margin-top: 0 !important;
+  }
+
+  .feature-band{
+    padding-top: 44px !important;
+    padding-bottom: 50px !important;
+  }
+
+  #metodi{
+    padding-top: 41px !important;
+  }
+
+  #percorsi.cards-section{
+    padding-top: 82px !important;
+  }
+
+  #chisono.about-compact{
+    padding-top: 34px !important;
+    padding-bottom: 42px !important;
+  }
+
+  #recensioni{
+    padding-top: 51px !important;
+  }
+
+  #contatti.contact-clean{
+    padding-top: 42px !important;
+    padding-bottom: 40px !important;
+  }
+}
+
+/* La frase del video sta su una riga su computer. */
+@media (min-width: 981px){
+  .film-copy{
+    max-width: 620px !important;
+  }
+}
+
+/* =====================================================================
+   Hero a tutto schermo: aprendo il sito si vede solo l'hero,
+   il video compare scorrendo. Spazio bilanciato sopra e sotto.
+   ===================================================================== */
+@media (min-width: 981px){
+  .hero{
+    min-height: calc(100svh - 86px) !important;
+    padding-top: 24px !important;
+    padding-bottom: 56px !important;
+    align-items: center !important;
+  }
+}
+
+@media (max-width: 980px){
+  .hero{
+    min-height: calc(100svh - 78px) !important;
+    display: grid !important;
+    align-items: center !important;
+  }
+}
+
+/* =====================================================================
+   "Ascolto e movimento": titolo dentro il riquadro decorativo.
+   ===================================================================== */
+@media (min-width: 981px){
+  .studio-movement::before{
+    top: 0 !important;
+  }
+
+  .gallery-section.studio-movement{
+    padding-top: 60px !important;
+  }
+
+  .gallery-section.studio-movement .gallery-head{
+    max-width: min(1060px, calc(88vw - 128px)) !important;
+  }
+
+  #chisono.about-compact{
+    padding-bottom: 64px !important;
+  }
+}
+
+@media (max-width: 720px){
+  .studio-movement::before{
+    top: 0 !important;
+  }
+
+  .gallery-section.studio-movement{
+    padding-top: 34px !important;
+  }
+
+  .gallery-section.studio-movement .gallery-head{
+    padding-inline: 18px !important;
+  }
+}
+
+/* =====================================================================
+   Tipografia uniforme: stessi titoli di sezione, stesse etichette,
+   stessi titoli delle card e stesse dimensioni dei testi.
+   ===================================================================== */
+
+/* Etichette sopra i titoli (tutte le sezioni tranne l'hero). */
+#metodi .eyebrow,
+#percorsi .eyebrow,
+#chisono .eyebrow,
+.gallery-section .gallery-head .eyebrow,
+#recensioni .eyebrow,
+#contatti .eyebrow{
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .22em !important;
+}
+
+@media (min-width: 981px){
+  /* Titoli di sezione. */
+  .statement-refined h2,
+  #metodi .methods-heading h2,
+  #percorsi .center-heading h2,
+  #chisono h2,
+  .gallery-section.studio-movement .gallery-head h2,
+  #recensioni .center-heading h2,
+  #contatti h2{
+    font-size: clamp(40px, 4.3vw, 60px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.03em !important;
+    color: var(--ink) !important;
+  }
+
+  /* Titoli delle card. */
+  .feature-card h3,
+  .service-card h3,
+  #metodi .method-copy h3,
+  #metodi .method-panel[data-method-panel="pavimento-pelvico"] .method-copy h3,
+  #metodi .method-panel[data-method-panel="suspension"] .method-copy h3{
+    font-size: clamp(32px, 2.6vw, 38px) !important;
+    line-height: 1 !important;
+  }
+
+  .photo-card figcaption strong{
+    font-size: clamp(30px, 2.8vw, 40px) !important;
+  }
+
+  /* Testi introduttivi delle sezioni. */
+  .statement-refined p,
+  #metodi .methods-heading p:not(.eyebrow),
+  #percorsi .path-insight p,
+  #contatti p:not(.eyebrow){
+    font-size: 17px !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Testi delle card. */
+  .feature-card p,
+  .service-card p,
+  #metodi .method-copy p:not(.method-kicker){
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+
+  #metodi .method-copy li{
+    font-size: 14px !important;
+  }
+}
+
+/* Titoli e testi con selettori più specifici, allineati agli altri. */
+@media (min-width: 981px){
+  #chisono .about-copy-card h2{
+    font-size: clamp(40px, 4.3vw, 60px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.03em !important;
+  }
+
+  #percorsi .cards-grid-priority .service-card h3,
+  #percorsi .cards-grid-priority .service-card-online h3{
+    font-size: clamp(32px, 2.6vw, 38px) !important;
+    line-height: 1 !important;
+  }
+
+  #percorsi .cards-grid-priority .service-card p:not(.online-kicker){
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* Tipografia uniforme su tablet e telefono. */
+@media (max-width: 980px){
+  .statement-refined h2,
+  #metodi .methods-heading h2,
+  #percorsi .center-heading h2,
+  #chisono h2,
+  #chisono .about-copy-card h2,
+  .gallery-section.studio-movement .gallery-head h2,
+  #recensioni .center-heading h2,
+  #contatti h2{
+    font-size: clamp(36px, 6vw, 48px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.03em !important;
+    color: var(--ink) !important;
+  }
+
+  .feature-card h3,
+  .service-card h3,
+  #percorsi .cards-grid-priority .service-card h3,
+  #percorsi .cards-grid-priority .service-card-online h3,
+  #metodi .method-copy h3,
+  #metodi .method-panel[data-method-panel="pavimento-pelvico"] .method-copy h3,
+  #metodi .method-panel[data-method-panel="suspension"] .method-copy h3{
+    font-size: clamp(30px, 4vw, 34px) !important;
+    line-height: 1 !important;
+  }
+
+  .photo-card figcaption strong{
+    font-size: clamp(28px, 4vw, 34px) !important;
+  }
+
+  .statement-refined p,
+  #metodi .methods-heading p:not(.eyebrow),
+  #percorsi .path-insight p,
+  #contatti p:not(.eyebrow){
+    font-size: 15.5px !important;
+    line-height: 1.65 !important;
+  }
+
+  .feature-card p,
+  .service-card p,
+  #percorsi .cards-grid-priority .service-card p:not(.online-kicker),
+  #metodi .method-copy p:not(.method-kicker){
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+  }
+
+  #metodi .method-copy li{
+    font-size: 13.5px !important;
+  }
+}
+
+@media (max-width: 720px){
+  .hero h1{
+    font-size: 40px !important;
+    line-height: 1 !important;
+  }
+
+  .eyebrow{
+    letter-spacing: .2em !important;
+  }
+
+  #metodi .eyebrow,
+  #percorsi .eyebrow,
+  #chisono .eyebrow,
+  .gallery-section .gallery-head .eyebrow,
+  #recensioni .eyebrow,
+  #contatti .eyebrow{
+    font-size: 11px !important;
+  }
+}
+
+/* Tablet: titolo della galleria dentro il riquadro, come su telefono. */
+@media (min-width: 721px) and (max-width: 980px){
+  .studio-movement::before{
+    top: 0 !important;
+  }
+
+  .gallery-section.studio-movement{
+    padding-top: 40px !important;
+  }
+
+  .gallery-section.studio-movement .gallery-head{
+    padding-inline: 24px !important;
+  }
+}

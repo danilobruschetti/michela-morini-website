@@ -68,6 +68,42 @@
       </div>
     </section>
 
+    <section class="film" aria-label="Video di presentazione di Michela Morini" data-film>
+      <div class="film-frame reveal">
+        <video class="film-teaser" muted loop playsinline preload="none" poster="assets/img/film-poster.webp" data-src="assets/video/film-teaser.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="film-veil" aria-hidden="true"></div>
+
+        <div class="film-copy">
+          <p class="film-lead">Un minuto per conoscere Michela</p>
+          <a class="film-cta" href="assets/video/michela-morini-video-1080.mp4" data-film-open aria-label="Guarda il video di presentazione, durata 1 minuto e 10 secondi">
+            <span class="film-cta-icon" aria-hidden="true"><svg viewBox="0 0 12 14" width="11" height="13"><path d="M1 1.2v11.6c0 .6.7 1 1.2.7l9.3-5.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
+            <span>Guarda il video</span>
+            <span class="film-cta-time" aria-hidden="true">1:10</span>
+          </a>
+        </div>
+
+        <button class="film-badge" type="button" data-film-open tabindex="-1" aria-hidden="true">
+          <svg class="film-badge-ring" viewBox="0 0 200 200">
+            <defs><path id="film-ring-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <text textLength="488" lengthAdjust="spacing"><textPath href="#film-ring-path">Guarda il video · Pilates in Testa · Michela Morini ·</textPath></text>
+          </svg>
+          <span class="film-badge-core"><svg viewBox="0 0 12 14" width="15" height="17"><path d="M1 1.2v11.6c0 .6.7 1 1.2.7l9.3-5.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
+        </button>
+
+        <div class="film-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-dialog-title">
+      <div class="film-dialog-bar">
+        <p class="film-dialog-title" id="film-dialog-title"><em>Pilates in Testa</em><span>Michela Morini</span></p>
+        <button class="film-close" type="button" data-film-close aria-label="Chiudi il video">×</button>
+      </div>
+      <div class="film-player">
+        <video controls playsinline preload="none" poster="assets/img/film-poster-full.webp" data-src="assets/video/michela-morini-video-1080.mp4" data-src-sm="assets/video/michela-morini-video-720.mp4"></video>
+      </div>
+    </dialog>
+
     <section class="statement statement-refined section-shell reveal">
       <h2>Un percorso che si adatta a te, non il contrario</h2>
       <p>Pilates personalizzato per sviluppare forza, equilibrio e consapevolezza attraverso il movimento.</p>
