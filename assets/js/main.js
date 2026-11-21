@@ -82,7 +82,7 @@ function createCookieNotice() {
     <button class="cookie-notice-close" type="button" aria-label="Chiudi informativa cookie">×</button>
     <div class="cookie-notice-copy">
       <strong>Privacy e cookie</strong>
-      <p>Questo sito usa solo strumenti tecnici necessari e un salvataggio locale per ricordare questa scelta. Non usa cookie di profilazione o analytics.</p>
+      <p>Questo sito usa solo strumenti tecnici necessari e un salvataggio locale per ricordare questa scelta. Non usa cookie di profilazione o analytics. I caratteri tipografici sono forniti da Google Fonts.</p>
     </div>
     <div class="cookie-notice-actions">
       <a href="cookie-policy.html">Leggi la Cookie Policy</a>

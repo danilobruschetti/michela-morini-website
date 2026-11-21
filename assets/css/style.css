@@ -3725,7 +3725,9 @@ a{color:inherit;text-decoration:none}.section-shell{width:var(--container);margi
 
 .cookie-notice{
   position:fixed;
-  left:18px;
+  left:0;
+  right:0;
+  margin-inline:auto;
   bottom:18px;
   z-index:80;
   width:min(560px,calc(100vw - 36px));
@@ -7044,5 +7046,51 @@ body.about-modal-open::after{
     min-height: 40px !important;
     padding-inline: 8px !important;
     font-size: 9.8px !important;
+  }
+}
+
+/* Metodi (desktop): i pannelli si sovrappongono nella stessa cella e il box prende
+   l'altezza del testo più lungo, così nessun testo viene tagliato e il box non salta
+   cambiando scheda. Mobile (<=980px) invariato. */
+@media (min-width: 981px){
+  #metodi .methods-panels{
+    display: grid !important;
+  }
+
+  #metodi .method-panel{
+    position: relative !important;
+    inset: auto !important;
+    grid-area: 1 / 1 !important;
+    display: grid !important;
+    height: auto !important;
+  }
+
+  #metodi .method-copy{
+    height: auto !important;
+    padding: clamp(24px, 2.8vw, 36px) clamp(24px, 3vw, 40px) !important;
+  }
+
+  /* Box più compatto: titoli, testo e spaziature ridotti. */
+  #metodi .method-copy h3,
+  #metodi .method-panel[data-method-panel="pavimento-pelvico"] .method-copy h3,
+  #metodi .method-panel[data-method-panel="suspension"] .method-copy h3{
+    font-size: clamp(32px, 3vw, 44px) !important;
+    line-height: 1 !important;
+  }
+
+  #metodi .method-copy p:not(.method-kicker){
+    margin-top: 14px !important;
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+  }
+
+  #metodi .method-copy ul{
+    margin-top: 14px !important;
+    gap: 5px !important;
+  }
+
+  #metodi .method-copy li{
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
   }
 }
